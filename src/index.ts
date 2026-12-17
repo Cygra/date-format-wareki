@@ -1,6 +1,27 @@
 import { ERA_NORTH, ERA_SOUTH, NARROW_ERA } from "./dict";
 
-const eraRegex = /([^0-9]*)([0-9]+)\/([0-9]+)\/([0-9]+)/;
+const eraRegex = /^([^0-9/]+?)(元|[0-9]+)\/([0-9]{1,2})\/([0-9]{1,2})$/;
+const aliases = new Map(
+  Object.entries(NARROW_ERA).map(([name, code]) => [code, name])
+);
+
+function buildTable(dict: typeof ERA_SOUTH) {
+  // Compare local calendar days, independent of the time of day and UTC offset.
+  const entries = Object.entries(dict).reverse();
+  return new Map(
+    entries.map(([name, [sy, sm, sd, ey, em, ed]]) => {
+      const start = sy * 10000 + (sm + 1) * 100 + sd;
+      const end = ey * 10000 + em * 100 + ed;
+      return [name, { startYear: sy, start, end }] as const;
+    })
+  );
+}
+
+const tables = { south: buildTable(ERA_SOUTH), north: buildTable(ERA_NORTH) };
+
+function dayKey(date: Date) {
+  return date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+}
 
 /**
  * @param date new Date()
@@ -22,32 +43,15 @@ export const toWareki = (
     nanboku: "south",
   }
 ): string => {
-  const year = date.getFullYear();
-  const month = date.getMonth();
-  const day = date.getDate();
-
-  let era: string = "";
-  let startYear = 0;
-
-  const dict = options.nanboku === "north" ? ERA_NORTH : ERA_SOUTH;
-  Object.entries(dict).find((it) => {
-    const [sy, sm, sd, ey, em, ed] = it[1];
-    if (date >= new Date(sy, sm, sd) && date <= new Date(ey, em, ed)) {
-      era = it[0];
-      startYear = sy;
-      return true;
+  const key = dayKey(date);
+  for (const [name, range] of tables[options.nanboku ?? "south"]) {
+    if (key >= range.start && key < range.end) {
+      const era = options.era === "narrow" ? NARROW_ERA[name] ?? name : name;
+      const year = date.getFullYear() - range.startYear + 1;
+      return `${era}${year}/${date.getMonth() + 1}/${date.getDate()}`;
     }
-  });
-
-  if (!era) {
-    throw new Error("Invalid date.");
   }
-
-  if (options?.era === "narrow" && NARROW_ERA[era]) {
-    era = NARROW_ERA[era]!;
-  }
-
-  return `${era}${year - startYear + 1}/${month + 1}/${day}`;
+  throw new Error("Invalid date.");
 };
 
 /**
@@ -72,18 +76,26 @@ export const toDate = (
     throw new Error("Invalid Wareki format.");
   }
 
-  const era = match[1];
-  const warekiYear = parseInt(match[2], 10);
-  const month = parseInt(match[3], 10) - 1;
-  const day = parseInt(match[4], 10);
-
-  const dict = options.nanboku === "north" ? ERA_NORTH : ERA_SOUTH;
-
-  const startDate = dict[era];
-
-  if (!startDate) {
+  const era = aliases.get(match[1]) ?? match[1];
+  const range = tables[options.nanboku ?? "south"].get(era);
+  if (!range) {
     throw new Error("Invalid era.");
   }
 
-  return new Date(warekiYear + startDate[0] - 1, month, day);
+  const eraYear = match[2] === "元" ? 1 : Number(match[2]);
+  const year = range.startYear + eraYear - 1;
+  const month = Number(match[3]) - 1;
+  const day = Number(match[4]);
+  const date = new Date(year, month, day);
+  const key = dayKey(date);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month ||
+    date.getDate() !== day ||
+    key < range.start ||
+    key >= range.end
+  ) {
+    throw new Error("Invalid date.");
+  }
+  return date;
 };
