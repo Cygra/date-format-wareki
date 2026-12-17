@@ -1,8 +1,5 @@
 ## 0.2.0
 
-- Correct era boundaries and use local calendar dates consistently.
-- Reject impossible dates and dates outside the specified era. Callers relying on automatic date rollover should handle errors.
-- Align CommonJS and ES module exports with TypeScript declarations.
 - Add the Japanese converter, English documentation and package discovery metadata.
 
 **0.1.1**
