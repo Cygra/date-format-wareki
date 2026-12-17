@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和暦・西暦変換ツール｜今日の和暦と明治・大正・昭和・平成・令和の早見表</title>
+<meta name="description" content="西暦から和暦、和暦から西暦へ年月日を無料で変換。今日の和暦・曜日、明治から令和までの改元日と早見表を確認できます。大化以降の元号と南朝・北朝の切り替えにも対応。">
+<link rel="canonical" href="https://cygra.github.io/date-format-wareki/">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="和暦・西暦変換｜今日の和暦と元号早見表">
+<meta property="og:description" content="年月日を入力するだけで、和暦と西暦を相互変換。改元日や曜日も確認できます。">
+<meta property="og:url" content="https://cygra.github.io/date-format-wareki/">
+<meta property="og:image" content="https://cygra.github.io/date-format-wareki/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"和暦・西暦変換","url":"https://cygra.github.io/date-format-wareki/","inLanguage":"ja","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"isAccessibleForFree":true}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" width="34" height="34" alt="">和暦手帖</a>
+<nav><a href="#convert">日付変換</a><a href="#eras">早見表</a><a href="#faq">よくある質問</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><h1>和暦<span>・</span>西暦変換</h1><p>日本の元号と西暦を、日付から引く。</p></div>
+<section id="convert" aria-label="日付変換">
+<div class="switch"><button id="western" aria-pressed="true">西暦 <span>→</span> 和暦</button><button id="japanese" aria-pressed="false">和暦 <span>→</span> 西暦</button></div>
+<noscript>変換には JavaScript を有効にしてください。下の早見表はそのままご覧いただけます。</noscript>
+<div class="fields">
+<select id="era" aria-label="元号" hidden></select>
+<label><input id="year" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="年">年</label>
+<label><select id="month" aria-label="月"></select>月</label>
+<label><select id="day" aria-label="日"></select>日</label>
+<button id="today">今日に戻す</button>
+</div>
+<div class="result"><div aria-live="polite"><small id="caption">変換結果</small><div id="answer"></div></div>
+<button id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M4 14H3V2h10v1"/></svg><span>コピー</span></button></div>
+<div class="options"><label>南北朝時代の元号 <select id="court"><option value="south">南朝</option><option value="north">北朝</option></select></label><span>入力した日付は端末内で処理されます</span></div>
+</section>
+<section id="eras"><h2>和暦・西暦早見表</h2>
+<p>元号を選ぶと、改元日の変換結果を確認できます。</p>
+<table><thead><tr><th>元号</th><th>開始日</th><th>終了日</th><th>西暦の求め方</th></tr></thead>
+<tbody>
+<tr><th><a href="?date=2019-05-01#convert">令和</a> R</th><td>2019年5月1日</td><td>現在</td><td>令和の年 ＋ 2018</td></tr>
+<tr><th><a href="?date=1989-01-08#convert">平成</a> H</th><td>1989年1月8日</td><td>2019年4月30日</td><td>平成の年 ＋ 1988</td></tr>
+<tr><th><a href="?date=1926-12-25#convert">昭和</a> S</th><td>1926年12月25日</td><td>1989年1月7日</td><td>昭和の年 ＋ 1925</td></tr>
+<tr><th><a href="?date=1912-07-30#convert">大正</a> T</th><td>1912年7月30日</td><td>1926年12月24日</td><td>大正の年 ＋ 1911</td></tr>
+<tr><th><a href="?date=1868-09-08#convert">明治</a> M</th><td>1868年9月8日</td><td>1912年7月29日</td><td>明治の年 ＋ 1867</td></tr>
+</tbody></table>
+<p class="note">元年は 1 として計算します。明治の開始日は JavaScript の Intl に合わせています。1873年の改暦より前は旧暦と一致しない場合があります。</p>
+</section>
+<section id="faq"><h2>よくある質問</h2>
+<details open><summary>今年は令和何年ですか？</summary><p><strong id="now"></strong>令和の年は西暦から 2018 を引いて求めます。例えば、2026年は令和8年です。「今日に戻す」で日本時間の今日の日付を確認できます。</p></details>
+<details><summary>平成31年と令和元年はどちらも2019年ですか？</summary><p>はい。2019年4月30日までは平成31年、5月1日からは令和元年です。平成31年5月1日のように元号の期間外の日付は変換できません。</p></details>
+<details><summary>昭和64年はいつまでですか？</summary><p>昭和64年は1989年1月1日から1月7日までの7日間です。翌1月8日に平成元年が始まりました。</p></details>
+<details><summary>南朝と北朝の元号や旧暦にも対応していますか？</summary><p>大化（645年）以降の元号を収録しています。例えば1338年11月27日は南朝では延元3年、北朝では暦応元年です。元号のない期間や旧暦の閏月には対応していません。改暦前もグレゴリオ暦の日付を使用します。</p></details>
+<details><summary>JavaScript や TypeScript で和暦を変換するには？</summary><p>このサイトで使っている <a href="https://www.npmjs.com/package/date-format-wareki">date-format-wareki</a> をインストールすると、toWareki と toDate で相互変換できます。</p><pre>npm install date-format-wareki</pre></details>
+</section>
+</main>
+<footer class="wrap"><span>和暦手帖</span><a href="https://github.com/Cygra/date-format-wareki">GitHub ↗</a><a href="https://www.npmjs.com/package/date-format-wareki">npm ↗</a></footer>
+</body></html>

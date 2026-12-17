@@ -1,0 +1,83 @@
+:root{--ink:#1d383c;--red:#ab402e;--line:#dbdcd2;--green:#225851;--paper:#faf8f1;--serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.wrap{width:min(920px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.fields,.fields label,.options,.result,#copy,footer{display:flex;align-items:center}
+header .wrap,.result,.options{justify-content:space-between}
+header .wrap{height:74px}
+.brand,footer span{font:bold 22px var(--serif);letter-spacing:.09em;gap:11px}
+nav,footer{gap:30px;font-size:14px}
+a{color:var(--green);text-underline-offset:4px}
+nav a,.brand,footer a{text-decoration:none;color:inherit}
+a:hover{color:var(--red);text-decoration:underline}
+.hero{padding:53px 0 48px;background:url(fuji.svg) right bottom / 52% auto no-repeat}
+h1,h2{font-family:var(--serif);letter-spacing:.06em;margin:0;line-height:1.4}
+h1{font-size:clamp(32px,4.7vw,52px)}
+h1 span{color:var(--red)}
+p{color:#526464;margin:8px 0 18px}
+.hero p{margin:8px 0 0;letter-spacing:.05em}
+#convert{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:30px 38px 20px;box-shadow:0 9px 28px #5043280b}
+.switch{display:flex;padding:5px;background:#f1f0e9;border-radius:12px}
+button,select,input{font:inherit;color:inherit;border:1px solid #c9cec6;background:white;border-radius:8px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--green);filter:brightness(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bc7338;outline-offset:2px}
+.switch button{flex:1;border:none;background:none;padding:10px;font-weight:bold;letter-spacing:.06em}
+.switch span{margin:0 10px}
+.switch [aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 5px #203d3922}
+.fields{gap:20px;margin:27px 0;flex-wrap:wrap}
+.fields label{flex:1;gap:10px}
+.fields label:first-of-type{flex:1.35}
+.fields input,.fields select{font-size:22px;font-weight:500;height:54px;min-width:0;width:100%;text-align:center}
+#era{width:140px;font-size:18px}
+#today,#copy{font-size:14px;color:var(--green);background:transparent;padding:8px 14px;white-space:nowrap}
+.result{background:#eaf2ec;border-radius:12px;padding:20px 26px;min-height:122px;gap:8px}
+small{color:var(--green);font-weight:bold;letter-spacing:.14em}
+#answer{font:bold clamp(27px,4vw,40px)/1.45 var(--serif);letter-spacing:.04em}
+#answer span{font-size:.59em}
+#answer.error{font:16px/1.7 sans-serif;color:var(--red)}
+#copy{gap:6px;border-color:#a7bdb1}
+#copy:disabled{display:none}
+.options,.note{font-size:13px;color:#5e6a65}
+.options{margin-top:16px;gap:10px;flex-wrap:wrap}
+#court{padding:4px 8px;margin-left:5px}
+section{scroll-margin-top:14px}
+h2{font-size:27px;margin-top:52px;display:flex;align-items:center;gap:12px}
+h2:before{content:"";width:5px;height:25px;background:var(--red);border-radius:4px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:13px 16px;border-bottom:1px solid var(--line)}
+thead{background:#eeede5;font-size:14px}
+tbody th{font-size:13px;color:#6c7772;font-weight:400}
+th a{font-size:17px;font-weight:bold;margin-right:6px}
+.note{margin-top:14px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:18px 0;cursor:pointer;font-weight:bold}
+summary::marker{color:var(--red)}
+pre{overflow:auto}
+footer.wrap{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 48px}
+footer span{margin-right:auto;font-size:18px}
+@media(max-width:740px){
+header .wrap{height:60px}.brand{font-size:18px;gap:6px}.brand img{width:28px;height:28px}
+nav{gap:14px;font-size:13px}nav a:first-child{display:none}
+.hero{padding:36px 0 30px;background-size:44% auto}.hero p{font-size:12px;letter-spacing:0}
+#convert{padding:16px 14px}.switch button{font-size:14px;padding:9px 0}.switch span{margin:0 4px}
+.fields{gap:10px;margin:18px 0}.fields label{gap:4px;font-size:14px}
+.fields input,.fields select{height:44px;font-size:18px}
+#era{width:100%}#today{margin-left:auto;font-size:13px;padding:4px 9px}
+.result{padding:14px;flex-wrap:wrap;min-height:105px}#copy{font-size:12px;padding:5px 9px;margin-left:auto}
+.options{font-size:12px}.options span{display:none}
+h2{font-size:23px;margin-top:36px}p,summary{font-size:14px}
+th,td{font-size:13px;padding:10px 3px}th a{font-size:14px;margin-right:2px}
+tr>:last-child{display:none}.note{font-size:12px}
+}
+@media(max-width:520px){
+.hero{background-size:48% auto;padding:28px 0 42px}.hero p{max-width:155px}
+h1{font-size:29px;letter-spacing:0}
+#answer{font-size:24px;letter-spacing:0}
+.fields label{min-width:23%}
+#today{margin-left:auto}
+.result{align-items:flex-start;flex-direction:column;gap:0}
+#copy{margin-top:5px}
+}
+@media(max-width:365px){tbody th{font-size:0}td{font-size:12px}nav{gap:8px}.hero{background-size:40% auto}}

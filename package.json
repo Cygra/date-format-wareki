@@ -1,22 +1,42 @@
 {
   "name": "date-format-wareki",
-  "version": "0.1.1",
-  "description": "",
+  "version": "0.2.0",
+  "description": "和暦・西暦の相互変換。大化（645年）以降の元号と南北朝に対応。Japanese era (Wareki) date conversion and validation for JavaScript and TypeScript.",
   "main": "dist/index.js",
   "license": "MIT",
   "scripts": {
     "build": "tsup",
     "test": "jest",
-    "test:calendar": "npm run build && for zone in UTC Asia/Tokyo America/Los_Angeles; do TZ=$zone node scripts/check-calendar.cjs || exit 1; done"
+    "test:calendar": "npm run build && for zone in UTC Asia/Tokyo America/Los_Angeles; do TZ=$zone node scripts/check-calendar.cjs || exit 1; done",
+    "build:site": "tsup scripts/wareki.ts --format esm --out-dir docs --no-config --minify",
+    "prepack": "npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "wareki",
+    "seireki",
+    "gengo",
+    "nengo",
+    "japanese-calendar",
+    "japanese-era",
+    "japanese-date",
+    "date-converter",
+    "typescript",
+    "javascript",
+    "reiwa",
+    "heisei",
+    "和暦",
+    "西暦",
+    "元号",
+    "和暦変換",
+    "令和"
+  ],
   "author": {
     "email": "sjtuwbh@gmail.com",
     "name": "Cygra",
     "url": "https://github.com/Cygra"
   },
   "repository": {
-    "url": "git@github.com:Cygra/date-format-wareki.git",
+    "url": "git+https://github.com/Cygra/date-format-wareki.git",
     "type": "git"
   },
   "devDependencies": {
@@ -40,5 +60,17 @@
       "default": "./dist/index.js"
     }
   },
-  "types": "./dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "homepage": "https://cygra.github.io/date-format-wareki/",
+  "bugs": {
+    "url": "https://github.com/Cygra/date-format-wareki/issues"
+  },
+  "files": [
+    "dist",
+    "README.en.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
 }
